@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-11-29
+
 ### Fixed
 
 - A local bound through an `(object)` or `(array)` cast keeps the origin of the cast value, so a property write through that result reports the argument. Other casts still carry no origin. This can add Serious rows and raise a run's exit code (#210).
+- Array literals merge the origins of their item values (excluding keys), so a local bound by indexing, destructuring, or iterating an array literal keeps the origin of its items and reports property writes through them (#209).
+- `match` expressions merge the origins of their arm bodies (excluding the subject and arm conditions), so a local bound to a `match` expression keeps the origin of its arms and reports property writes through them (#208).
 - Call arguments inside a write target are walked as reads, so `make($r)->p = 1` no longer reports `$r` as written to when it is only passed to `make()` (#207). This also covers method, static, nullsafe, and constructor calls. Genuine by-reference built-in argument writes and genuine argument writes are still reported. This removes spurious Serious rows, which can lower a run's exit code from 2 to 0, and a read-only global argument now reports as read from the global variable rather than written to it.
 
 ## [1.4.3] - 2026-11-22
@@ -193,7 +197,8 @@ First tagged release of the CLI and the PHPStan extension.
 - Repeated `--exclude-pattern` / `--include-pattern` flags accumulate (#26)
 - PHP 8.4 property hooks are named after their property and hook instead of `{closure}` (#27)
 
-[Unreleased]: https://github.com/jonbaldie/explicitness-checker/compare/v1.4.3...HEAD
+[Unreleased]: https://github.com/jonbaldie/explicitness-checker/compare/v1.4.4...HEAD
+[1.4.4]: https://github.com/jonbaldie/explicitness-checker/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/jonbaldie/explicitness-checker/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/jonbaldie/explicitness-checker/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/jonbaldie/explicitness-checker/compare/v1.4.0...v1.4.1
