@@ -1,0 +1,61 @@
+== help
+Usage: explicitness-checker [-h|--help] [-v|--verbose] [--strict] [--props] [--transitive] [--exclude=dir] [--include-pattern=pattern] [--exclude-pattern=pattern] [--min-explicitness=percent] /path/to/project
+
+Options:
+  -h, --help                          Show this help message and exit.
+  -v, --verbose                       Enable verbose output showing detailed analysis progress.
+      --strict                        Enable strict mode to detect additional implicit I/O patterns.
+      --props                         Add instance property reads and constructor initialization writes.
+      --transitive                    Propagate implicit I/O through calls in selected files.
+      --exclude=<dir>                 Exclude specific directories from analysis (default: vendor). Can be specified multiple times.
+      --include-pattern=<pattern>     Only analyze files matching regex pattern. Can be specified multiple times.
+      --exclude-pattern=<pattern>     Exclude files matching regex pattern. Can be specified multiple times.
+      --min-explicitness=<percent>    Require a minimum percentage of explicit function-likes (0-100).
+
+Arguments:
+  /path/to/project                    Path to a PHP file or directory to check.
+exit=0
+== typo
+Unknown option: --stict
+Usage: explicitness-checker [-h|--help] [-v|--verbose] [--strict] [--props] [--transitive] [--exclude=dir] [--include-pattern=pattern] [--exclude-pattern=pattern] [--min-explicitness=percent] /path/to/project
+exit=2
+== gate
+Analyzing...
+
+Results:
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+------+-----------+------------------------------+------------------+----------+
+| File                                                                                                                                                        | Line | Function  | Implicit Inputs              | Implicit Outputs | Severity |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+------+-----------+------------------------------+------------------+----------+
+| /Users/jonathanbaldie/.fleet/events/scratch/0838e2d65ce12f609e5416e5f4eb7ddde4ab43c2b225a807508f76174db4ddef/et.RoX11D/et.UGuScE/phpstan-proj/src/Dirty.php | 3    | App\dirty | read from global variable $g |                  | Serious  |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+------+-----------+------------------------------+------------------+----------+
+
+Summary:
+  Critical violations: 0 (exit code 3)
+  Serious violations: 1 (exit code 2)
+  Minor violations: 0 (exit code 1)
+  Exit code: 2
+  Explicit function-likes: 1 of 2 (50.0%, minimum 99%)
+
+exit=2
+== index write (by-ref)
+Analyzing...
+
+Results:
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+------+----------+-----------------+-------------------------+----------+
+| File                                                                                                                                               | Line | Function | Implicit Inputs | Implicit Outputs        | Severity |
++----------------------------------------------------------------------------------------------------------------------------------------------------+------+----------+-----------------+-------------------------+----------+
+| /Users/jonathanbaldie/.fleet/events/scratch/0838e2d65ce12f609e5416e5f4eb7ddde4ab43c2b225a807508f76174db4ddef/et.RoX11D/et.UGuScE/j3/IndexProbe.php | 2    | idxProbe |                 | wrote to argument $cart | Serious  |
++----------------------------------------------------------------------------------------------------------------------------------------------------+------+----------+-----------------+-------------------------+----------+
+
+Summary:
+  Critical violations: 0 (exit code 3)
+  Serious violations: 1 (exit code 2)
+  Minor violations: 0 (exit code 1)
+  Exit code: 2
+
+exit=2
+== index write (by-value, copy-on-write)
+No implicit inputs or outputs found.
+exit=0
